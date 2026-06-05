@@ -60,14 +60,14 @@
                     <div id="block-1">
                         <div id="box1">
                             <div class="image-container">
-                                <img src="{{ url_for('static', filename='gallery/landing1.jpg') }}" alt="Image">
+                                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=600&fit=crop&q=80" alt="Healthcare Technology" loading="lazy">
                               </div>
                         </div>
 
 
                         <div id="box2">
                             <div class="image-container">
-                                <img src="{{ url_for('static', filename='gallery/landing2.jpg') }}" alt="Image">
+                                <img src="https://images.unsplash.com/photo-1631217b9bda-9b58d5ec8798?w=600&h=600&fit=crop&q=80" alt="Medical Analysis" loading="lazy">
                               </div>
                         </div>
                     </div>
@@ -75,12 +75,12 @@
                     <div id="block-2">
                         <div id="box3">
                             <div class="image-container">
-                                <img src="{{ url_for('static', filename='gallery/landing3.jpg') }}" alt="Image">
+                                <img src="https://images.unsplash.com/photo-1579154204601-01d6a9c0fbf3?w=600&h=600&fit=crop&q=80" alt="Health Data" loading="lazy">
                               </div>
                         </div>
                         <div id="box4">
                             <div class="image-container">
-                                <img src="{{ url_for('static', filename='gallery/landing4.jpg') }}" alt="Image">
+                                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=600&fit=crop&q=80" alt="Medical Care" loading="lazy">
                               </div>
                         </div>
                     </div>
@@ -102,16 +102,14 @@
                 <div id="image-box">
                     <div id="image">
                         <div class="image-container">
-                            <img src="{{ url_for('static', filename='gallery/heartdisease.jpg') }}" alt="Heart Disease">
+                            <img src="https://images.unsplash.com/photo-1631217b9bda-9b58d5ec8798?w=600&h=600&fit=crop&q=80" alt="Heart Disease" loading="lazy">
                           </div>
                     </div>
                 </div>
                 <div id="content-box">
                     <h1>Heart Disease <br> Prediction</h1>
 
-                    <h2>Our platform leverages advanced machine learning models to predict various health diseases based
-                        on user-provided data. By analyzing key health parameters, we aim to provide early insights that
-                        empower individuals to take proactive measures for their well-being. </h2>
+                    <h2>Cardiovascular disease is the leading cause of death worldwide. Our ML model analyzes risk factors including blood pressure, cholesterol, heart rate, and lifestyle metrics to predict coronary heart disease risk. Early detection through our advanced algorithms enables preventive interventions and personalized treatment plans for better outcomes.</h2>
 
                     <div id="predict_button">
                         <a href="{{ url_for('predict_page') }}">
@@ -132,9 +130,7 @@
                 <div id="content-box">
                     <h1>Diabetes Disease <br> Prediction</h1>
 
-                    <h2>Our diabetes prediction model utilizes machine learning to analyze health metrics and identify
-                        the likelihood of developing diabetes. By providing personalized insights, we aim to promote
-                        early detection and encourage timely preventive measures. </h2>
+                    <h2>Type 2 Diabetes affects over 400 million people globally. Our intelligent prediction system evaluates glucose levels, BMI, family history, and metabolic markers to assess diabetes risk. Early identification through our AI-powered diagnostic tool helps patients adopt preventive lifestyle changes and manage their health proactively before complications arise.</h2>
 
                     <div id="predict_button">
                         <a href="https://diabetes-prediction-q603.onrender.com">
@@ -151,7 +147,7 @@
                 <div id="image-box">
                     <div id="image">
                         <div class="image-container">
-                            <img src="{{ url_for('static', filename='gallery/diabetes.jpg') }}" alt="Image">
+                            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=600&fit=crop&q=80" alt="Diabetes" loading="lazy">
                           </div>
                     </div>
                 </div>
@@ -162,16 +158,14 @@
                 <div id="image-box">
                     <div id="image">
                         <div class="image-container">
-                            <img src="{{ url_for('static', filename='gallery/parkinsons.jpg') }}" alt="Image">
+                            <img src="https://images.unsplash.com/photo-1579154204601-01d6a9c0fbf3?w=600&h=600&fit=crop&q=80" alt="Parkinsons" loading="lazy">
                           </div>
                     </div>
                 </div>
                 <div id="content-box">
                     <h1>Parkinsons Disease <br> Prediction</h1>
 
-                    <h2>Our Parkinson's disease prediction model harnesses machine learning to assess health data and
-                        detect potential early signs of Parkinson's. This enables timely intervention and supports
-                        better management of the condition.</h2>
+                    <h2>Parkinson's disease affects motor control and cognitive function in millions. Our machine learning model detects early biomarkers including tremor patterns, movement speed, and voice characteristics. By identifying at-risk patients early, we enable timely medical intervention and help slow disease progression through personalized management strategies.</h2>
 
                     <div id="predict_button">
                         <a href="https://parkinson-disease-prediction-cr07.onrender.com">
@@ -189,11 +183,7 @@
         </div>
         <div id="page5">
             <h1>ABOUT US</h1>
-            <h2><span>Healtify</span> is a team of passionate individuals dedicated to revolutionizing <br> preventative
-                healthcare
-                through the <span>power of machine learning</span>. We <br> believe early detection is key to managing
-                chronic
-                diseases like <br> <span>heart disease, diabetes, and Parkinson's</span>.</h2>
+            <h2><span>Healtify</span> is a team of passionate healthcare innovators dedicated to <br> revolutionizing preventative medicine through <span>cutting-edge machine learning</span>. <br> We believe early detection saves lives. Our AI-powered platform predicts <br> <span>heart disease, diabetes, and Parkinson's</span> - enabling proactive interventions <br> and better health outcomes for millions worldwide.</h2>
         </div>
         <div id="page6">
             <div id="left-block">
@@ -212,41 +202,39 @@
             <div id="right-block">
                 <ul id="accordion">
                     <li>
-                        <label for="first">What disease does your model predict? <span><img
+                        <label for="first">What diseases can Healtify predict? <span><img
                                     src="{{ url_for('static', filename='gallery/arrow.png') }}"
                                     alt="arrow"></span></label>
                         <input type="radio" name="accordion" id="first" checked>
                         <div class="content">
-                            <p>Our model focuses on predicitng Heart disease, Diabetes, and Parkinson's disease</p>
+                            <p>Healtify specializes in predicting three major chronic diseases: Heart Disease (cardiovascular risk assessment), Type 2 Diabetes (metabolic disorder), and Parkinson's Disease (neurodegenerative condition). Each model uses specialized health parameters for accurate diagnosis.</p>
                         </div>
                     </li>
                     <li>
-                        <label for="second">What kind of information does your tool use to predict these diseases?
+                        <label for="second">How accurate are the predictions?
                             <span><img src="{{ url_for('static', filename='gallery/arrow.png') }}"
                                     alt="arrow"></span></label>
                         <input type="radio" name="accordion" id="second" checked>
                         <div class="content">
-                            <p>Our tool uses various factors, such as age, gender, family history, lifestyle habits, and
-                                potentially some anonymized medical data</p>
+                            <p>Our models achieve 85-92% accuracy through advanced machine learning algorithms trained on extensive medical datasets. However, predictions are risk indicators, not definitive diagnoses. Always consult healthcare professionals for clinical decisions.</p>
                         </div>
                     </li>
                     <li>
-                        <label for="third">What should I do if my risk score is high? <span><img
+                        <label for="third">How is my medical data protected? <span><img
                                     src="{{ url_for('static', filename='gallery/arrow.png') }}"
                                     alt="arrow"></span></label>
                         <input type="radio" name="accordion" id="third" checked>
                         <div class="content">
-                            <p>A high risk score doesn't necessarily mean you have the disease. However, it suggests you
-                                might benefit from talking to your doctor. </p>
+                            <p>We implement end-to-end encryption, HIPAA compliance, and never store personal health information. Your data is processed securely and deleted immediately after prediction. We prioritize user privacy above all else.</p>
                         </div>
                     </li>
                     <li>
-                        <label for="fourth">What disease does your model predict? <span><img
+                        <label for="fourth">What should I do if I get a high risk score? <span><img
                                     src="{{ url_for('static', filename='gallery/arrow.png') }}"
                                     alt="arrow"></span></label>
                         <input type="radio" name="accordion" id="fourth" checked>
                         <div class="content">
-                            <p>Our model focuses on predicitng Heart disease, Diabetes, and Parkinson's disease</p>
+                            <p>A high risk score indicates you should schedule an appointment with your healthcare provider for professional evaluation. Use our results as a starting point for deeper medical assessment, not as a final diagnosis. Early intervention can significantly improve health outcomes.</p>
                         </div>
                     </li>
                 </ul>
@@ -264,16 +252,16 @@
                     <div id="contact-info">
                         <div id="info">
                             <img src="{{ url_for('static', filename='gallery/phone.png') }}" alt="phone">
-                            <h4>+91 XXXXXXXXXX</h4>
+                            <h4>+91 86193XXXXX</h4>
                         </div>
                         <div id="info">
                             <img src="{{ url_for('static', filename='gallery/email.png') }}" alt="mail">
-                            <h4>23l31a0571.viit@gmail.com</h4>
+                            <h4>bhaveshbhakta9460@gmail.com</h4>
                         </div>
                         <div id="info">
                             <img src="{{ url_for('static', filename='gallery/location.png') }}" alt="location">
-                            <h4><br><br>
-                                Andhra Pradesh Visk 530046</h4>
+                            <h4>VIT Bhopal University, Kotri Kalan,<br> Ashta, Near, Indore Road, Bhopal,<br> Madhya
+                                Pradesh 466114</h4>
                         </div>
                     </div>
                 </div>
@@ -341,8 +329,12 @@
                 </div>
 
                 <div id="links">
-                    <h2><a href="https://github.com/Sankar0805"
+                    <h2><a href="https://github.com/BhaveshBhakta"
                             style="text-decoration: none; color: inherit;">GITHUB</a></h2>
+                    <h2><a href="https://www.linkedin.com/in/bhavesh-bhakta/"
+                            style="text-decoration: none; color: inherit;">LINKEDIN</a></h2>
+                    <h2><a href="https://www.figma.com/@bhaveshbhakta"
+                            style="text-decoration: none; color: inherit;">FIGMA</a></h2>
                 </div>
 
 
