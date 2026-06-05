@@ -1,84 +1,153 @@
-function stringevent() {
-  var finalPath = `M 10 100 Q 500 100 990 100`;
+// Active Link Highlighting - Highlights navigation links based on current scroll position
+function highlightActiveLink() {
+  const sections = document.querySelectorAll('[id^="page"]');
+  const navLinks = document.querySelectorAll('a[id$="-Link"], a[id="predict_button"], a[id="arrow"]');
 
-  var finalPath = `M 10 100 Q 500 100 990 100`;
-
-  var string = document.querySelector('#string');
-  var path = document.querySelector('#string-line path');
-
-  string.addEventListener('mousemove', function (event) {
-    var rect = string.getBoundingClientRect();
-    var x = event.clientX - rect.left;
-    var y = event.clientY - rect.top;
-
-    y = Math.max(10, Math.min(190, y));
-    x = Math.max(10, Math.min(990, x));
-
-    var newPath = `M 10 100 Q ${x} ${y} 990 100`;
-
-    gsap.to(path, {
-      attr: { d: newPath },
-      duration: 0.1,
-      ease: 'power3.out'
+  window.addEventListener('scroll', () => {
+    let current = '';
+    
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+      
+      if (window.pageYOffset >= sectionTop - 200) {
+        current = section.getAttribute('id');
+      }
     });
-  });
 
-  string.addEventListener('mouseleave', function () {
-    gsap.to(path, {
-      attr: { d: finalPath },
-      duration: 0.8,
-      ease: "elastic.out(1, 0.2)"
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      const linkTarget = link.getAttribute('id').replace('-Link', '').replace('_button', '');
+      
+      if (current.includes(linkTarget.toLowerCase()) || current === 'page2') {
+        link.classList.add('active');
+      }
     });
   });
 }
 
-function mousetrail() {
-  let lastX = null;
-  let lastY = null;
+// Scroll Animation - Elements fade in as they come into view
+function scrollAnimation() {
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
 
-  function createDot(x, y) {
-    const dot = document.createElement("div");
-    dot.style.position = "absolute";
-    dot.style.left = `${x - 8}px`; 
-    dot.style.top = `${y - 8}px`; 
-    dot.style.width = "3px"; 
-    dot.style.height = "3px"; 
-    dot.style.borderRadius = "50%"; 
-    dot.style.backgroundColor = "rgba(255, 255, 255, 0.8)"; 
-    dot.style.pointerEvents = "none"; 
-    dot.style.transition = "opacity 0.4s ease-out";
-    dot.style.opacity = "1";
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
 
-   
-    if (lastX !== null && lastY !== null) {
-      const dx = x - lastX;
-      const dy = y - lastY;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-      const size = Math.min(3, distance); 
-      dot.style.width = `${size}px`;
-      dot.style.height = `${size}px`;
-    }
+  document.querySelectorAll('.animate-on-scroll, .card, section').forEach(el => {
+    el.classList.add('scroll-animation');
+    observer.observe(el);
+  });
+}
 
-    document.body.appendChild(dot);
+// Smooth Hover Effects - Add visual feedback on interactive elements
+function hoverEffects() {
+  const buttons = document.querySelectorAll('button, a.btn, .card, [role="button"]');
+  
+  buttons.forEach(button => {
+    button.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-2px)';
+      this.style.transition = 'all 0.3s ease';
+    });
+    
+    button.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0)';
+    });
+  });
+}
 
-    setTimeout(() => {
-      dot.style.opacity = "0";
+// Mobile Menu Toggle - Responsive navigation menu
+function mobileMenuToggle() {
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  
+  if (!menuToggle || !navMenu) return;
+  
+  menuToggle.addEventListener('click', function() {
+    navMenu.classList.toggle('active');
+    menuToggle.classList.toggle('open');
+  });
+  
+  // Close menu when a link is clicked
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function() {
+      navMenu.classList.remove('active');
+      menuToggle.classList.remove('open');
+    });
+  });
+}
+
+// Form Validation - Client-side validation for forms
+function formValidation() {
+  const forms = document.querySelectorAll('form');
+  
+  forms.forEach(form => {
+    form.addEventListener('submit', function(e) {
+      let isValid = true;
+      const inputs = form.querySelectorAll('input, textarea, select');
+      
+      inputs.forEach(input => {
+        if (!input.value.trim()) {
+          input.classList.add('error');
+          isValid = false;
+        } else {
+          input.classList.remove('error');
+        }
+        
+        // Email validation
+        if (input.type === 'email' && input.value) {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(input.value)) {
+            input.classList.add('error');
+            isValid = false;
+          }
+        }
+      });
+      
+      if (!isValid) {
+        e.preventDefault();
+      }
+    });
+  });
+}
+
+// Scroll Progress Indicator - Shows reading progress on page
+function scrollProgressBar() {
+  const progressBar = document.getElementById('progress-bar');
+  
+  if (!progressBar) return;
+  
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolled = scrollTop / docHeight;
+    progressBar.style.width = scrolled * 100 + '%';
+  });
+}
+
+// Smooth Page Transitions - Fade effect when navigating
+function pageTransitions() {
+  const navLinks = document.querySelectorAll('a[id$="-Link"], a[id="predict_button"], a[id="arrow"]');
+  
+  navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+      document.body.style.opacity = '0.95';
       setTimeout(() => {
-        document.body.removeChild(dot);
-      }, 400);
-    }, 0);
-
-    lastX = x;
-    lastY = y;
-  }
-
-  document.addEventListener("mousemove", (event) => {
-    const x = event.pageX;
-    const y = event.pageY;
-    createDot(x, y);
+        document.body.style.opacity = '1';
+      }, 100);
+    });
   });
 }
 
+// Navigation Link Functions
 function aboutLink() {
   const aboutLink = document.getElementById('About-Link');
 
@@ -126,10 +195,18 @@ function backtop(){
   });
 }
 
-stringevent()
-mousetrail();
-aboutLink()
-faqLink()
-contactLink()
-predictLink()
-backtop()
+// Initialize all features
+document.addEventListener('DOMContentLoaded', function() {
+  aboutLink();
+  faqLink();
+  contactLink();
+  predictLink();
+  backtop();
+  highlightActiveLink();
+  scrollAnimation();
+  hoverEffects();
+  mobileMenuToggle();
+  formValidation();
+  scrollProgressBar();
+  pageTransitions();
+});
