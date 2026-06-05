@@ -207,12 +207,29 @@ canvas {
     display: flex;
     align-items: center;
     justify-content: center;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+    position: relative;
 }
 
 .image-container img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    display: block;
+    image-rendering: crisp-edges;
+    -webkit-font-smoothing: antialiased;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+
+.image-container img[loading="lazy"] {
+    opacity: 0.8;
+}
+
+.image-container img[loading="lazy"][complete] {
+    opacity: 1;
 }
 
 
@@ -220,7 +237,7 @@ canvas {
     background-color: #CCD8FF;
     border-radius: 20px;
     height: 20vh;
-    width: 35h;
+    width: 35vh;
     overflow: hidden;
     position: relative;
     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.486);
@@ -237,7 +254,7 @@ canvas {
     border-radius: 20px;
     margin-bottom: 2vh;
     height: 20vh;
-    width: 35h;
+    width: 35vh;
     overflow: hidden;
     position: relative;
 }
@@ -696,8 +713,7 @@ input::placeholder {
     padding: 3vw 2vw;
     height: 100%;
     width: 40%;
-    background: linear-gradient(to bottom, #102279, #01082c);
-
+    background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
 }
 
 #left-box #contact-header {
@@ -713,7 +729,7 @@ input::placeholder {
 }
 
 #left-box #contact-header h5 {
-    color: #bdbdbd;
+    color: #f0f0f0;
     font-weight: 400;
     font-size: 1.2vw;
     font-family: "Poppins", sans-serif;
@@ -733,13 +749,14 @@ input::placeholder {
     padding-top: 0.2vw;
     height: 1.8vw;
     width: 1.8vw;
-    ;
+    filter: brightness(1.2);
 }
 
 #contact-info #info h4 {
     font-size: 1.1vw;
     color: white;
     font-family: "Poppins", sans-serif;
+    font-weight: 400;
 }
 
 #right-box {
@@ -881,7 +898,97 @@ input::placeholder {
     stroke-width: 2px;
 }
 
+/* Tablet Responsive Design */
+@media (max-width: 1024px) and (min-width: 769px) {
+    #nav {
+        padding: 0 4vw !important;
+    }
+
+    #nav #logo h3 {
+        font-size: 4vw;
+    }
+
+    #nav #nav-pages {
+        gap: 2vw;
+    }
+
+    #nav #nav-pages h4 {
+        font-size: 2.2vh;
+    }
+
+    #header h1 {
+        font-size: 8vw;
+        line-height: 9vw;
+    }
+
+    #content-box h1 {
+        font-size: 6vw;
+    }
+
+    #content-box h2 {
+        font-size: 3.5vh;
+    }
+
+    #image-box {
+        width: 40vw;
+    }
+
+    #content-box {
+        width: 55vw;
+    }
+
+    #page1 #header {
+        padding: 5vh 0;
+    }
+
+    #button-div #email-button {
+        width: 25vw;
+    }
+
+    #page6 #right-block {
+        width: 45vw;
+    }
+
+    #accordion {
+        width: 40vw;
+    }
+
+    #page7 #center-box {
+        width: 90vw;
+        flex-direction: column;
+        height: auto;
+    }
+
+    #page7 #center-box #left-box,
+    #page7 #center-box #right-box {
+        width: 100%;
+    }
+
+    #page7 #left-box {
+        border-radius: 20px 20px 0 0;
+    }
+
+    #right-box-top #info {
+        width: 100%;
+    }
+}
+
+/* Mobile Responsive Design */
 @media (max-width: 768px) {
+    /* General Mobile Improvements */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+        font-size: 16px; /* Better mobile font size baseline */
+    }
+
+    /* Touch-friendly minimum touch targets */
+    button, a[href], input, select, textarea {
+        min-height: 44px;
+        min-width: 44px;
+    }
 
     #page1{
         height: 100vh;
@@ -891,6 +998,9 @@ input::placeholder {
         height: 10vh;
         padding: 0 4vw;
         background: linear-gradient(to bottom, #0000005f, #00000034, #00000018);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
     }
 
     #nav #logo h3 {
@@ -900,10 +1010,22 @@ input::placeholder {
     #nav #nav-pages {
         margin-right: 1vw;
         gap: 3vw;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
     }
 
     #nav #nav-pages h4 {
         font-size: 4vw;
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #nav #nav-pages h4:active,
+    #nav #nav-pages h4:focus {
+        color: #8AA4FF;
+        transform: scale(1.05);
     }
 
     #center-block {
@@ -1241,7 +1363,152 @@ input::placeholder {
     }
     
     #page7 {
-        display: none;
+        padding-top: 2vh;
+        min-height: 100vh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 5vh;
+    }
+
+    #page7 h3 {
+        font-size: 4vw;
+        margin: 2vh 0;
+    }
+
+    #page7 h4 {
+        font-size: 2.5vw;
+        padding: 0 4vw;
+        text-align: center;
+    }
+
+    #page7 #center-box {
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        margin-top: 3vw;
+        min-height: auto;
+        width: 90vw;
+        overflow: visible;
+    }
+
+    #page7 #center-box #left-box {
+        border-radius: 20px 20px 0 0;
+        padding: 3vw 4vw;
+        width: 100%;
+    }
+
+    #left-box #contact-header h3 {
+        font-size: 5vw;
+        margin-bottom: 2vh;
+    }
+
+    #left-box #contact-header h5 {
+        font-size: 2.5vw;
+    }
+
+    #left-box #contact-info {
+        margin-top: 2vw;
+    }
+
+    #left-box #info {
+        padding: 1.5vh 0;
+        gap: 1.5vw;
+    }
+
+    #left-box #info img {
+        height: 5vw;
+        width: 5vw;
+        filter: brightness(1.2);
+    }
+
+    #contact-info #info h4 {
+        font-size: 2.5vw;
+        line-height: 1.4;
+    }
+
+    #page7 #center-box #right-box {
+        width: 100%;
+        padding: 2vw 4vw;
+        border-radius: 0 0 20px 20px;
+        background: white;
+    }
+
+    #right-box-top {
+        display: flex;
+        flex-direction: column;
+        gap: 2vw;
+    }
+
+    #right-box-top #name-info,
+    #right-box-top #phone-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2vw;
+    }
+
+    #right-box-top #info {
+        width: 100%;
+    }
+
+    #right-box-top #info #name {
+        height: 5vh;
+        font-size: 1.6vw;
+        padding: 1vh 0;
+    }
+
+    #right-box-top #info h5 {
+        font-size: 2vh;
+        margin-bottom: 1vh;
+    }
+
+    #right-box-middle {
+        padding: 2vw 0;
+    }
+
+    #right-box-middle h4 {
+        font-size: 2vh;
+    }
+
+    #right-box-middle label {
+        font-size: 1.6vw;
+        display: block;
+        margin: 1vh 0;
+        padding: 0.5vh 0;
+    }
+
+    #labels {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5vw;
+    }
+
+    #right-box-bottom {
+        margin-top: 2vw;
+    }
+
+    #right-box-bottom h4 {
+        font-size: 2vh;
+        margin-bottom: 1vh;
+    }
+
+    #right-box-bottom #msg {
+        width: 100%;
+        height: 15vh;
+        font-size: 1.6vw;
+        padding: 1vh;
+        resize: vertical;
+    }
+
+    #right-box-bottom #Send-Message {
+        width: 100%;
+        height: 5vh;
+        font-size: 2vh;
+        margin-top: 2vh;
+        border-radius: 10px;
+        cursor: pointer;
+        touch-action: manipulation;
     }
 
     #page8 {
@@ -1446,6 +1713,27 @@ select:focus {
     z-index: 1001;
 }
 
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Element Stagger Animation */
+@keyframes staggerFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stagger-item {
+    animation: staggerFadeIn 0.6s ease forwards;
+}
+
 @keyframes slideIn {
     from {
         transform: translateX(400px);
@@ -1454,5 +1742,198 @@ select:focus {
     to {
         transform: translateX(0);
         opacity: 1;
+    }
+}
+
+/* Ripple Effect Animation */
+@keyframes ripple-animation {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    animation: ripple-animation 0.6s ease-out;
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Letter Pop Animation */
+@keyframes letterPop {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Glow Effect */
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(138, 164, 255, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(138, 164, 255, 0.6);
+    }
+}
+
+.glow-animate {
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.bounce-animate {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* ===== RESPONSIVE IMAGE OPTIMIZATION ===== */
+
+/* Extra Small Mobile (≤480px) */
+@media (max-width: 480px) {
+    #box1, #box2, #box3, #box4 {
+        width: 90vw;
+        height: auto;
+        min-height: 30vh;
+    }
+    
+    #image {
+        width: 90vw;
+        height: auto;
+        min-height: 30vh;
+    }
+    
+    .image-container {
+        min-height: 25vh;
+    }
+    
+    .image-container img {
+        width: 100% !important;
+        height: auto;
+        min-height: 25vh;
+        max-height: 50vh;
+    }
+}
+
+/* Small Mobile (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    #box1, #box2, #box3, #box4 {
+        width: 85vw;
+        height: auto;
+        min-height: 35vh;
+    }
+    
+    #image {
+        width: 85vw;
+        height: auto;
+        min-height: 35vh;
+    }
+    
+    .image-container {
+        min-height: 32vh;
+    }
+    
+    .image-container img {
+        width: 100% !important;
+        height: auto;
+        min-height: 32vh;
+        max-height: 60vh;
+    }
+}
+
+/* Tablet (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #image {
+        height: 50vh;
+        width: 40vw;
+    }
+    
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+/* Desktop (1025px+) */
+@media (min-width: 1025px) {
+    #image {
+        height: 60vh;
+        width: 20vw;
+    }
+    
+    .image-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+/* Universal Image Improvements */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* High Quality Image Rendering */
+@supports (image-rendering: crisp-edges) {
+    .image-container img {
+        image-rendering: crisp-edges;
+    }
+}
+
+@supports (image-rendering: -webkit-optimize-contrast) {
+    .image-container img {
+        image-rendering: -webkit-optimize-contrast;
     }
 }
